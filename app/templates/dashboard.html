@@ -4,7 +4,7 @@
 
 <div class="dashboard">
 
-    <section class="painel painel-fibra">
+    <section class="painel painel-fibra dashboard-card" style="grid-column: 1 / -1;">
 
         <h3><i class="fa-solid fa-satellite-dish"></i> Painel Fibra</h3>
 
@@ -12,50 +12,85 @@
 
         {% if ocorrencias %}
 
-        <table class="tabela">
+        <div style="overflow-x: auto;">
 
-            <thead>
+            <table class="tabela">
 
-                <tr>
+                <thead>
 
-                    <th>Cidade</th>
-                    <th>Circuito</th>
-                    <th>Operadora</th>
-                    <th>Status</th>
+                    <tr>
 
-                </tr>
+                        <th>Cidade</th>
+                        <th>Circuito</th>
+                        <th>Operadora</th>
+                        <th>Prioridade</th>
+                        <th>Status</th>
+                        {% if current_user.is_authenticated %}
+                            <th class="text-center">Ações</th>
+                        {% endif %}
 
-            </thead>
+                    </tr>
 
-            <tbody>
+                </thead>
 
-                {% for ocorrencia in ocorrencias %}
+                <tbody>
 
-                <tr>
+                    {% for ocorrencia in ocorrencias %}
 
-                    <td>{{ ocorrencia.cidade }}</td>
-                    <td>{{ ocorrencia.circuito }}</td>
-                    <td>{{ ocorrencia.operadora }}</td>
-                    <td>{{ ocorrencia.status }}</td>
+                    <tr>
 
-                </tr>
+                        <td>{{ ocorrencia.cidade.cidade }} / {{ ocorrencia.cidade.estado }}</td>
+                        <td>{{ ocorrencia.circuito.designacao }}</td>
+                        <td>{{ ocorrencia.operadora.nome }}</td>
+                        <td>
+                            <span class="badge
+                                {% if ocorrencia.prioridade in ['CRITICA', 'ALTA'] %}badge-danger
+                                {% elif ocorrencia.prioridade == 'MEDIA' %}badge-warning
+                                {% else %}badge-success{% endif %}">
+                                {{ ocorrencia.prioridade }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge
+                                {% if ocorrencia.status in ['FINALIZADA', 'RESOLVIDA'] %}badge-success
+                                {% elif ocorrencia.status in ['ABERTA', 'ESCALONADA'] %}badge-danger
+                                {% else %}badge-warning{% endif %}">
+                                {{ ocorrencia.status }}
+                            </span>
+                        </td>
+                        {% if current_user.is_authenticated %}
+                        <td class="text-center">
+                            <a
+                                href="{{ url_for('ocorrencias.detalhes_ocorrencia', id=ocorrencia.id) }}"
+                                class="btn btn-primary"
+                                style="padding: 5px 10px; font-size: 12px; color: #fff; position: relative; z-index: 2;"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Ver
+                            </a>
+                        </td>
+                        {% endif %}
 
-                {% endfor %}
+                    </tr>
 
-            </tbody>
+                    {% endfor %}
 
-        </table>
+                </tbody>
+
+            </table>
+
+        </div>
 
         {% else %}
 
-        <p>Nenhuma ocorrência cadastrada.</p>
+        <p>Nenhuma ocorrência em aberto.</p>
 
         {% endif %}
 
     </section>
 
 
-    <section class="painel">
+    <section class="painel dashboard-card">
 
         <h3><i class="fa-solid fa-clipboard-list"></i> Passagem de Turno</h3>
 
@@ -63,7 +98,37 @@
 
         {% if passagem_turno %}
 
-            {{ passagem_turno }}
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                <span class="badge badge-warning">Turno: {{ passagem_turno.turno }}</span>
+                <small style="color: #666;">
+                    {{ passagem_turno.created_at.strftime("%d/%m/%Y %H:%M") }}
+                    • {{ passagem_turno.usuario.nome }}
+                </small>
+            </div>
+
+            {% if passagem_turno.procedimentos %}
+                <p style="margin: 6px 0;"><strong>Procedimentos:</strong> {{ passagem_turno.procedimentos }}</p>
+            {% endif %}
+
+            {% if passagem_turno.atualizacoes %}
+                <p style="margin: 6px 0;"><strong>Atualizações:</strong> {{ passagem_turno.atualizacoes }}</p>
+            {% endif %}
+
+            {% if passagem_turno.equipamentos %}
+                <p style="margin: 6px 0;"><strong>Equipamentos:</strong> {{ passagem_turno.equipamentos }}</p>
+            {% endif %}
+
+            {% if passagem_turno.observacoes %}
+                <p style="margin: 6px 0;"><strong>Observações:</strong> {{ passagem_turno.observacoes }}</p>
+            {% endif %}
+
+            {% if current_user.is_authenticated %}
+                <div style="margin-top: 10px;">
+                    <a href="{{ url_for('passagem_turno.lista_passagens') }}" style="font-size: 13px; color: #1F3A5F; font-weight: bold;">
+                        Ver histórico / registrar nova
+                    </a>
+                </div>
+            {% endif %}
 
         {% else %}
 
@@ -74,7 +139,7 @@
     </section>
 
 
-    <section class="painel">
+    <section class="painel dashboard-card">
 
         <h3><i class="fa-solid fa-calendar-days"></i> Agenda Técnica</h3>
 
@@ -82,7 +147,7 @@
 
         {% if agenda %}
 
-            {{ agenda }}
+            <p>{{ agenda }}</p>
 
         {% else %}
 
@@ -93,7 +158,7 @@
     </section>
 
 
-    <section class="painel">
+    <section class="painel dashboard-card">
 
         <h3><i class="fa-solid fa-newspaper"></i> Resumo Operacional</h3>
 
@@ -101,7 +166,7 @@
 
         {% if resumo %}
 
-            {{ resumo }}
+            <p>{{ resumo }}</p>
 
         {% else %}
 
@@ -114,9 +179,9 @@
 </div>
 
 
-<aside class="painel-direito">
+<aside class="painel-direito dashboard-lateral mt-2">
 
-    <div class="box-lateral">
+    <div class="box-lateral dashboard-card">
 
         <h3><i class="fa-solid fa-clock-rotate-left"></i> Última Atualização</h3>
 
@@ -124,18 +189,18 @@
 
         {% if ultima_atualizacao %}
 
-            {{ ultima_atualizacao }}
+            <p>{{ ultima_atualizacao }}</p>
 
         {% else %}
 
-            Nenhuma atualização.
+            <p>Nenhuma atualização.</p>
 
         {% endif %}
 
     </div>
 
 
-    <div class="box-lateral destaque">
+    <div class="box-lateral destaque dashboard-card">
 
         <h3><i class="fa-solid fa-calendar-check"></i> Agenda Prioritária</h3>
 
@@ -143,18 +208,18 @@
 
         {% if agenda_prioritaria %}
 
-            {{ agenda_prioritaria }}
+            <p>{{ agenda_prioritaria }}</p>
 
         {% else %}
 
-            Nenhum evento próximo.
+            <p>Nenhum evento próximo.</p>
 
         {% endif %}
 
     </div>
 
 
-    <div class="box-lateral alerta">
+    <div class="box-lateral alerta dashboard-card">
 
         <h3><i class="fa-solid fa-bell"></i> Alertas Operacionais</h3>
 
@@ -162,11 +227,11 @@
 
         {% if alertas %}
 
-            {{ alertas }}
+            <p><strong>{{ alertas }}</strong></p>
 
         {% else %}
 
-            Nenhum alerta ativo.
+            <p>Nenhum alerta ativo.</p>
 
         {% endif %}
 

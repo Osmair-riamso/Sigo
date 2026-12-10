@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;">
+
+    <div>
+        <h2 style="margin: 0;">Passagem de Turno</h2>
+        <p style="margin: 4px 0 0; color: #555;">
+            Registro e acompanhamento das informações entre turnos operacionais.
+        </p>
+    </div>
+
+    <div>
+        <a
+            href="{{ url_for('main.dashboard') }}"
+            class="btn btn-primary"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar ao Dashboard
+        </a>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="form-card" style="margin-bottom: 24px;">
+
+    <h3 style="margin-top: 0;">
+        <i class="fa-solid fa-clipboard-list"></i>
+        Registrar Passagem de Turno
+    </h3>
+
+    <hr>
+
+    <form method="POST" action="{{ url_for('passagem_turno.lista_passagens') }}">
+
+        <p>
+            <label for="turno"><strong>Turno *</strong></label>
+            <select id="turno" name="turno" required>
+                <option value="">Selecione o turno</option>
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+                <option value="MADRUGADA">Madrugada</option>
+            </select>
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+
+            <p style="margin-bottom: 0;">
+                <label for="procedimentos"><strong>Procedimentos</strong></label>
+                <textarea
+                    id="procedimentos"
+                    name="procedimentos"
+                    rows="3"
+                    placeholder="Procedimentos realizados ou em andamento..."
+                ></textarea>
+            </p>
+
+            <p style="margin-bottom: 0;">
+                <label for="atualizacoes"><strong>Atualizações</strong></label>
+                <textarea
+                    id="atualizacoes"
+                    name="atualizacoes"
+                    rows="3"
+                    placeholder="Atualizações de chamados, circuitos ou pendências..."
+                ></textarea>
+            </p>
+
+            <p style="margin-bottom: 0;">
+                <label for="equipamentos"><strong>Equipamentos</strong></label>
+                <textarea
+                    id="equipamentos"
+                    name="equipamentos"
+                    rows="3"
+                    placeholder="Status de equipamentos, alarmes ou manutenções..."
+                ></textarea>
+            </p>
+
+            <p style="margin-bottom: 0;">
+                <label for="observacoes"><strong>Observações</strong></label>
+                <textarea
+                    id="observacoes"
+                    name="observacoes"
+                    rows="3"
+                    placeholder="Recados e observações gerais para o próximo turno..."
+                ></textarea>
+            </p>
+
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-success">
+                <i class="fa-solid fa-save"></i>
+                Registrar Passagem de Turno
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h3 style="margin-top: 0;">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Últimas Passagens Registradas
+    </h3>
+
+    <hr>
+
+    {% for passagem in passagens %}
+
+        <div style="border-left: 4px solid #1F3A5F; padding: 10px 14px; margin-bottom: 14px; background: #f9fbfd; border-radius: 0 6px 6px 0;">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                <div>
+                    <span class="badge
+                        {% if passagem.turno == 'MANHA' %}badge-success
+                        {% elif passagem.turno == 'TARDE' %}badge-warning
+                        {% else %}badge-danger{% endif %}">
+                        {{ passagem.turno }}
+                    </span>
+                    <strong style="margin-left: 8px;">
+                        {{ passagem.created_at.strftime("%d/%m/%Y %H:%M") }}
+                    </strong>
+                </div>
+
+                <small style="color: #555;">
+                    Registrado por: {{ passagem.usuario.nome if passagem.usuario else "Sistema" }}
+                </small>
+            </div>
+
+            {% if passagem.procedimentos %}
+                <p style="margin: 6px 0;">
+                    <strong>Procedimentos:</strong> {{ passagem.procedimentos }}
+                </p>
+            {% endif %}
+
+            {% if passagem.atualizacoes %}
+                <p style="margin: 6px 0;">
+                    <strong>Atualizações:</strong> {{ passagem.atualizacoes }}
+                </p>
+            {% endif %}
+
+            {% if passagem.equipamentos %}
+                <p style="margin: 6px 0;">
+                    <strong>Equipamentos:</strong> {{ passagem.equipamentos }}
+                </p>
+            {% endif %}
+
+            {% if passagem.observacoes %}
+                <p style="margin: 6px 0;">
+                    <strong>Observações:</strong> {{ passagem.observacoes }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    {% else %}
+
+        <p>Nenhuma passagem de turno registrada.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

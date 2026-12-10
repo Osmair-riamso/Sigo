@@ -7,8 +7,8 @@ from . import db
 
 
 def agora():
-    """Retorna a data e hora atual."""
-    return datetime.utcnow()
+    """Retorna a data e hora atual no fuso horário local."""
+    return datetime.now()
 
 
 class BaseModel(db.Model):
@@ -94,7 +94,8 @@ class Usuario(UserMixin, BaseModel):
 
     def __repr__(self):
         return f"<Usuario {self.login}>"
-    
+
+
 class Cidade(BaseModel):
     """
     Cadastro de cidades atendidas.
@@ -114,7 +115,6 @@ class Cidade(BaseModel):
 
     def __repr__(self):
         return f"<Cidade {self.cidade}/{self.estado}>"
-
 
 
 class Circuito(BaseModel):
@@ -162,6 +162,7 @@ class Circuito(BaseModel):
             f"{self.tipo} - "
             f"{self.operadora.nome}>"
         )
+
 
 class Ocorrencia(BaseModel):
     __tablename__ = "ocorrencias"
@@ -226,10 +227,10 @@ class Ocorrencia(BaseModel):
     observacao = db.Column(
         db.Text
     )
-    
+
     tecnico_campo = db.Column(
-    db.Boolean,
-    default=False,
+        db.Boolean,
+        default=False,
     )
 
     cidade = db.relationship("Cidade")
@@ -239,14 +240,15 @@ class Ocorrencia(BaseModel):
     operadora = db.relationship("Operadora")
 
     usuario = db.relationship("Usuario")
-    
+
     data_encerramento = db.Column(
         db.DateTime
     )
 
     def __repr__(self):
         return f"<Ocorrencia {self.id}>"
-    
+
+
 class HistoricoOcorrencia(BaseModel):
     __tablename__ = "historico_ocorrencias"
 
@@ -273,5 +275,47 @@ class HistoricoOcorrencia(BaseModel):
     )
 
     usuario = db.relationship("Usuario")
-    
-    
+
+
+class PassagemTurno(BaseModel):
+    """
+    Registro de passagem de turno operacional.
+    """
+
+    __tablename__ = "passagens_turno"
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuarios.id"),
+        nullable=False,
+    )
+
+    turno = db.Column(
+        db.String(20),
+        nullable=False,
+    )  # MANHA | TARDE | NOITE | MADRUGADA
+
+    procedimentos = db.Column(
+        db.Text,
+        nullable=True,
+    )
+
+    atualizacoes = db.Column(
+        db.Text,
+        nullable=True,
+    )
+
+    equipamentos = db.Column(
+        db.Text,
+        nullable=True,
+    )
+
+    observacoes = db.Column(
+        db.Text,
+        nullable=True,
+    )
+
+    usuario = db.relationship("Usuario")
+
+    def __repr__(self):
+        return f"<PassagemTurno {self.id} - {self.turno}>"

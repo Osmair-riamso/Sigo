@@ -2,26 +2,48 @@
 
 {% block content %}
 
-<h2>Nova Ocorrência</h2>
+<div class="pagina-cabecalho">
+
+    <div>
+        <h2>Nova Ocorrência</h2>
+        <p>Abertura de chamado operacional para circuito.</p>
+    </div>
+
+    <div>
+        <a
+            href="{{ url_for('ocorrencias.lista_ocorrencias') }}"
+            class="btn-topo">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Voltar
+
+        </a>
+    </div>
+
+</div>
 
 <hr>
 
-<form method="POST" class="form-card">
+<form
+    method="POST"
+    action="{{ url_for('ocorrencias.nova_ocorrencia') }}"
+    class="form-card">
 
     <p>
-        <label>Protocolo</label>
+        <label for="protocolo"><strong>Protocolo</strong></label>
 
         <input
             type="text"
+            id="protocolo"
             name="protocolo"
-            placeholder="Número do protocolo">
+            placeholder="Número do protocolo (opcional)">
     </p>
 
-
     <p>
-        <label>Cidade</label>
+        <label for="cidade_id"><strong>Cidade *</strong></label>
 
-        <select name="cidade_id" required>
+        <select id="cidade_id" name="cidade_id" required>
 
             <option value="">
                 Selecione a cidade
@@ -36,14 +58,12 @@
             {% endfor %}
 
         </select>
-
     </p>
 
-
     <p>
-        <label>Operadora</label>
+        <label for="operadora_id"><strong>Operadora *</strong></label>
 
-        <select name="operadora_id" required>
+        <select id="operadora_id" name="operadora_id" required>
 
             <option value="">
                 Selecione a operadora
@@ -58,14 +78,12 @@
             {% endfor %}
 
         </select>
-
     </p>
 
-
     <p>
-        <label>Circuito</label>
+        <label for="circuito_id"><strong>Circuito *</strong></label>
 
-        <select name="circuito_id" required>
+        <select id="circuito_id" name="circuito_id" required>
 
             <option value="">
                 Selecione o circuito
@@ -80,14 +98,12 @@
             {% endfor %}
 
         </select>
-
     </p>
 
-
     <p>
-        <label>Tipo</label>
+        <label for="tipo"><strong>Tipo *</strong></label>
 
-        <select name="tipo" required>
+        <select id="tipo" name="tipo" required>
 
             <option value="">
                 Selecione o tipo
@@ -110,14 +126,12 @@
             </option>
 
         </select>
-
     </p>
 
-
     <p>
-        <label>Prioridade</label>
+        <label for="prioridade"><strong>Prioridade *</strong></label>
 
-        <select name="prioridade" required>
+        <select id="prioridade" name="prioridade" required>
 
             <option value="">
                 Selecione a prioridade
@@ -140,67 +154,68 @@
             </option>
 
         </select>
-
     </p>
 
-
     <p>
-        <label>Sintoma</label>
+        <label for="sintoma"><strong>Sintoma *</strong></label>
 
         <input
             type="text"
+            id="sintoma"
             name="sintoma"
             required
             placeholder="Ex.: Sem sinal">
     </p>
 
-
     <p>
-        <label>Técnico</label>
+        <label for="tecnico"><strong>Técnico</strong></label>
 
         <input
             type="text"
+            id="tecnico"
             name="tecnico"
             placeholder="Nome do técnico">
     </p>
 
-
     <p>
-        <label>Previsão</label>
+        <label for="previsao"><strong>Previsão</strong></label>
 
         <input
             type="text"
+            id="previsao"
             name="previsao"
             placeholder="Ex.: 14:30">
     </p>
 
-
     <p>
-        <label>Observação</label>
+        <label for="observacao"><strong>Observação</strong></label>
 
         <textarea
+            id="observacao"
             name="observacao"
             rows="5"
             placeholder="Descreva a ocorrência, informações recebidas ou outras observações."></textarea>
     </p>
 
+    <div style="margin-top: 20px;">
 
-    <button type="submit">
+        <button type="submit" class="btn-topo">
 
-        <i class="fa-solid fa-plus"></i>
+            <i class="fa-solid fa-save"></i>
 
-        Abrir Ocorrência
+            Registrar Ocorrência
 
-    </button>
+        </button>
 
+        <a
+            href="{{ url_for('ocorrencias.lista_ocorrencias') }}"
+            style="margin-left: 15px;">
 
-    <a
-        href="{{ url_for('ocorrencias.lista_ocorrencias') }}"
-        style="margin-left:15px;">
+            Cancelar
 
-        Cancelar
+        </a>
 
-    </a>
+    </div>
 
 </form>
 

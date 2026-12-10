@@ -2,22 +2,22 @@
 
 {% block content %}
 
-<div class="pagina-cabecalho">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;">
 
     <div>
-        <h2>Ocorrências</h2>
-        <p>Registro e acompanhamento das ocorrências operacionais.</p>
+        <h2 style="margin: 0;">Ocorrências</h2>
+        <p style="margin: 4px 0 0; color: #555;">
+            Registro e acompanhamento das ocorrências operacionais.
+        </p>
     </div>
 
     <div>
         <a
             href="{{ url_for('ocorrencias.nova_ocorrencia') }}"
-            class="btn-topo">
-
+            class="btn btn-primary"
+        >
             <i class="fa-solid fa-plus"></i>
-
             Nova Ocorrência
-
         </a>
     </div>
 
@@ -25,100 +25,86 @@
 
 <hr>
 
-<table class="tabela">
+<div class="card">
 
-    <thead>
+    <table class="tabela">
 
-        <tr>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Cidade</th>
+                <th>Circuito</th>
+                <th>Operadora</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th class="text-center">Ações</th>
+            </tr>
+        </thead>
 
-            <th>ID</th>
+        <tbody>
+            {% for ocorrencia in ocorrencias %}
+            <tr>
+                <td>
+                    <strong>#{{ ocorrencia.id }}</strong>
+                </td>
 
-            <th>Data</th>
+                <td>
+                    {{ ocorrencia.created_at.strftime("%d/%m/%Y %H:%M") }}
+                </td>
 
-            <th>Cidade</th>
+                <td>
+                    {{ ocorrencia.cidade.cidade }}
+                </td>
 
-            <th>Circuito</th>
+                <td>
+                    {{ ocorrencia.circuito.designacao }}
+                </td>
 
-            <th>Operadora</th>
+                <td>
+                    {{ ocorrencia.operadora.nome }}
+                </td>
 
-            <th>Prioridade</th>
+                <td>
+                    <span class="badge
+                        {% if ocorrencia.prioridade in ['CRITICA', 'ALTA'] %}badge-danger
+                        {% elif ocorrencia.prioridade == 'MEDIA' %}badge-warning
+                        {% else %}badge-success{% endif %}">
+                        {{ ocorrencia.prioridade }}
+                    </span>
+                </td>
 
-            <th>Status</th>
+                <td>
+                    <span class="badge
+                        {% if ocorrencia.status in ['FINALIZADA', 'RESOLVIDA'] %}badge-success
+                        {% elif ocorrencia.status in ['ABERTA', 'ESCALONADA'] %}badge-danger
+                        {% else %}badge-warning{% endif %}">
+                        {{ ocorrencia.status }}
+                    </span>
+                </td>
 
-            <th>Ações</th>
+                <td class="text-center">
+                    <a
+                        href="{{ url_for('ocorrencias.detalhes_ocorrencia', id=ocorrencia.id) }}"
+                        class="btn btn-primary"
+                        style="padding: 6px 12px; font-size: 13px; color: #fff;"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                        Ver
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center">
+                    Nenhuma ocorrência cadastrada.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
 
-        </tr>
+    </table>
 
-    </thead>
-
-    <tbody>
-
-        {% for ocorrencia in ocorrencias %}
-
-        <tr>
-
-            <td>
-                #{{ ocorrencia.id }}
-            </td>
-
-            <td>
-                {{ ocorrencia.created_at.strftime("%d/%m/%Y %H:%M") }}
-            </td>
-
-            <td>
-                {{ ocorrencia.cidade.cidade }}
-            </td>
-
-            <td>
-                {{ ocorrencia.circuito.designacao }}
-            </td>
-
-            <td>
-                {{ ocorrencia.operadora.nome }}
-            </td>
-
-            <td>
-                {{ ocorrencia.prioridade }}
-            </td>
-
-            <td>
-                {{ ocorrencia.status }}
-            </td>
-
-            <td>
-
-                <a
-                    href="{{ url_for(
-                        'ocorrencias.detalhes_ocorrencia',
-                        id=ocorrencia.id
-                    ) }}">
-
-                    <i class="fa-solid fa-eye"></i>
-
-                    Ver
-
-                </a>
-
-            </td>
-
-        </tr>
-
-        {% else %}
-
-        <tr>
-
-            <td colspan="8">
-
-                Nenhuma ocorrência cadastrada.
-
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </tbody>
-
-</table>
+</div>
 
 {% endblock %}

@@ -4,6 +4,7 @@ from flask_login import LoginManager
 from app.errors import register_error_handlers
 from config import Config
 
+
 db = SQLAlchemy()
 login_manager = LoginManager()
 
@@ -35,6 +36,7 @@ def create_app():
     from app.routes.usuarios import usuarios_bp
     from app.routes.auth import auth_bp
     from app.routes.ocorrencias import ocorrencias_bp
+    from app.routes.passagem_turno import passagem_turno_bp
     
     # Registra os Blueprints
     app.register_blueprint(main_bp)
@@ -44,6 +46,7 @@ def create_app():
     app.register_blueprint(circuitos_bp)
     app.register_blueprint(usuarios_bp)
     app.register_blueprint(ocorrencias_bp)    
+    app.register_blueprint(passagem_turno_bp)
     register_error_handlers(app)
     
 

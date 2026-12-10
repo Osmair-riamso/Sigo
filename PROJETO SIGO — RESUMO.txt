@@ -1,0 +1,233 @@
+# PROJETO SIGO — RESUMO PARA CONTINUIDADE
+
+## 1. Identificação do projeto
+
+**Nome:** SIGO — Sistema Integrado de Gestão Operacional.
+
+**Tecnologias:**
+- Python
+- Flask
+- Flask-SQLAlchemy
+- SQLite
+- Flask-Login
+- HTML, CSS e Bootstrap
+
+**Caminho do projeto no computador:**
+
+`C:\Users\osmair.pereira\Desktop\ProjetosOsmair\Sigo`
+
+O projeto utiliza uma estrutura modular com Blueprints.
+
+Banco de dados:
+`instance/sigo.db`
+
+O desenvolvimento acontece em dois computadores (trabalho e casa). O banco SQLite não é sincronizado automaticamente pelo GitHub. É necessário transferir o arquivo do banco separadamente ou futuramente migrar para um banco centralizado.
+
+## 2. Estrutura geral
+
+Entre os principais arquivos e diretórios estão:
+
+- `app/__init__.py`
+- `app/models.py`
+- `app/routes/`
+- `app/templates/`
+- `app/static/`
+- `instance/sigo.db`
+- `config.py`
+- `run.py`
+- `README.md`
+
+## 3. Funcionalidades administrativas já desenvolvidas
+
+- Cadastro, edição e exclusão de usuários.
+- Cadastro, edição e exclusão de cidades.
+- Cadastro, edição e exclusão de operadoras.
+- Cadastro, edição e exclusão de circuitos.
+- Ativação e inativação de registros.
+- Login e logout.
+- Perfis ADMIN e USER.
+- Controle de acesso às páginas e rotas.
+- Tratamento de erros 403, 404 e 500.
+- Refatoração e organização dos arquivos CSS.
+- Melhorias de responsividade e estrutura visual.
+
+Essas funcionalidades foram desenvolvidas e testadas anteriormente.
+
+## 4. Modelos do banco de dados
+
+O arquivo `app/models.py` enviado nesta conversa contém:
+
+- `BaseModel`
+- `Operadora`
+- `Usuario`
+- `Cidade`
+- `Circuito`
+- `Ocorrencia`
+- `HistoricoOcorrencia`
+
+O modelo `BaseModel` possui campos comuns:
+- `id`
+- `ativo`
+- `created_at`
+- `updated_at`
+
+### Modelo Ocorrencia
+
+Possui os seguintes campos principais:
+
+- cidade_id
+- circuito_id
+- operadora_id
+- usuario_id
+- protocolo
+- tipo
+- prioridade
+- sintoma
+- status
+- tecnico
+- previsao
+- observacao
+- tecnico_campo
+- data_encerramento
+
+Também possui relacionamentos com Cidade, Circuito, Operadora e Usuario.
+
+### Modelo HistoricoOcorrencia
+
+Possui:
+- ocorrencia_id
+- usuario_id
+- descricao
+- relacionamento com Ocorrencia e Usuario.
+
+**Importante:** no arquivo atual enviado existe somente uma definição da classe `Ocorrencia`. Não criar outra definição nem alterar os modelos sem antes verificar a necessidade.
+
+## 5. Arquivo app/__init__.py
+
+O arquivo enviado está organizado com:
+
+- Inicialização do SQLAlchemy.
+- Inicialização do Flask-Login.
+- Configuração da rota de login.
+- Função `create_app()`.
+- Carregamento dos modelos.
+- Função `user_loader`.
+- Registro dos Blueprints:
+  - main
+  - auth
+  - operadoras
+  - cidades
+  - circuitos
+  - usuarios
+  - ocorrencias
+- Registro dos manipuladores de erros.
+
+## 6. Situação atual do módulo de ocorrências
+
+O módulo de ocorrências já começou a ser desenvolvido e possui funcionalidades testadas.
+
+### Rotas existentes em app/routes/ocorrencias.py
+
+**Listagem:**
+`/ocorrencias`
+
+Exibe as ocorrências ordenadas pela data de criação, da mais recente para a mais antiga.
+
+**Nova ocorrência:**
+`/ocorrencias/nova`
+
+Permite cadastrar uma ocorrência, selecionando cidade, circuito, operadora e preenchendo os demais campos.
+
+Após cadastrar:
+- Salva a ocorrência no banco.
+- Registra o usuário responsável.
+- Cria um registro inicial no histórico.
+- Redireciona para a página de detalhes.
+
+**Detalhes:**
+`/ocorrencias/<int:id>`
+
+Busca a ocorrência e seu histórico.
+
+**Atualização:**
+`/ocorrencias/<int:id>/atualizar`
+
+Recebe informações por POST e permite atualizar:
+- Status.
+- Técnico.
+- Previsão.
+- Indicação de técnico em campo.
+- Observação.
+
+Quando uma observação é informada, ela também é registrada no histórico.
+
+## 7. Testes já realizados
+
+Foram cadastradas duas ocorrências com sucesso.
+
+Os testes confirmaram:
+- Cadastro funcionando.
+- Gravação no SQLite.
+- Redirecionamento para os detalhes.
+- Exibição das ocorrências cadastradas.
+- Exibição do histórico inicial.
+
+O usuário confirmou que as duas ocorrências apareceram corretamente na página de detalhes.
+
+## 8. Onde paramos exatamente
+
+O próximo trabalho é concluir e revisar a interface HTML do módulo de ocorrências.
+
+Os arquivos envolvidos são:
+
+- `app/templates/ocorrencias/lista.html`
+- `app/templates/ocorrencias/formulario.html`
+- `app/templates/ocorrencias/detalhes.html`
+
+Esses arquivos não foram enviados nesta conversa porque o usuário atingiu o limite de envio de imagens/arquivos.
+
+Já havia sido fornecido anteriormente:
+- Um formulário de cadastro.
+- Uma página de detalhes com informações e histórico.
+- Uma versão atualizada da listagem com botão "Nova Ocorrência" e link "Ver".
+
+O usuário ainda não confirmou se a última versão da listagem foi aplicada e testada.
+
+### Problema de navegação pendente
+
+Na tela principal havia duas opções de menu relacionadas a Ocorrências. Uma funcionava e a outra não.
+
+A organização desejada é:
+- O menu Ocorrências abre a listagem.
+- Dentro da listagem existe o botão Nova Ocorrência.
+- Cada ocorrência possui uma opção para abrir seus detalhes.
+
+É necessário conferir os templates e o menu antes de fazer alterações.
+
+## 9. Próximas etapas de desenvolvimento
+
+1. Revisar e concluir a listagem de ocorrências.
+2. Ajustar a navegação do menu.
+3. Conferir o formulário de cadastro.
+4. Conferir a página de detalhes.
+5. Testar a atualização de ocorrências.
+6. Melhorar o histórico e a timeline de movimentações.
+7. Desenvolver o fluxo de status e encerramento.
+8. Trabalhar no dashboard dinâmico.
+9. Desenvolver a agenda técnica e a passagem de turno.
+
+Não considerar essas etapas concluídas antes dos respectivos testes.
+
+## 10. Orientações importantes para continuar o desenvolvimento
+
+- Trabalhar com um arquivo por vez.
+- Antes de alterar arquivos existentes, conferir o conteúdo atual.
+- Preferencialmente fornecer arquivos completos, prontos para substituir.
+- Se o arquivo for muito grande, dividir em partes identificadas e completas.
+- Fazer uma alteração, pedir o teste e somente depois avançar.
+- Não modificar modelos ou banco de dados sem necessidade comprovada.
+- Não repetir explicações e resumos a cada etapa.
+- Evitar refazer funcionalidades que já foram desenvolvidas e testadas.
+- Manter a arquitetura atual do projeto.
+
+**Objetivo:** continuar o desenvolvimento do SIGO a partir do módulo de ocorrências, preservando tudo o que já está funcionando.
